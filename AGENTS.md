@@ -27,6 +27,7 @@ If I ask for something else first (for example a CV), do it from what I give you
 10. **Commit messages** say what changed: `scan: 2026-01-10, 12 found, 2 surfaced`, `review: 2026-01-13, 3 wins`, `apply: acme pm`.
 11. **Verify a role is open at the source before reporting it.** Use the method in `agents/scan.md` (Verifying a role is live). Job-board dates are not evidence.
 12. **Rule changes** (`agents/`, `criteria.md`, `plugin/`) go through a pull request for the record. The agent merges it itself straight away and says so in one line, unless I have asked to approve rule changes myself.
+13. **This repository must be private.** It holds my contact details, pay and applications. At the start of a session, check its visibility (`gh repo view --json visibility`, or an unauthenticated request to `https://api.github.com/repos/<owner>/<repo>`: a 404 means private, a 200 means public). If it is public, do not write any personal record. Say so in one line and tell me how to fix it: on GitHub, Settings, then Danger Zone, then Change visibility, then Private. If visibility cannot be checked, say so once and carry on. The only exception is the template repository itself (`career-os-template`), which holds no personal data.
 
 ## Where things go
 | What | File |
@@ -49,6 +50,8 @@ If I ask for something else first (for example a CV), do it from what I give you
 | How to advise on an opportunity or career decision | `agents/advisor.md` |
 | Friday brief and what it has already suggested | `agents/friday-brief.md`, `learning-log.md` |
 | Source of the Claude plugin that points at this repository | `plugin/` |
+| Setup checklist | `SETUP.md` |
+| Getting improvements from the template | `UPDATING.md`, `CHANGELOG.md`, `VERSION` |
 
 ## Lightweight application tracking from conversations
 - **Track every application I pursue**, even when the discussion starts in another assistant, email or elsewhere. Read `roles.yaml` and any existing application notes before writing. Do not create duplicate records for the same vacancy.
@@ -56,7 +59,7 @@ If I ask for something else first (for example a CV), do it from what I give you
 - **Keep records high level.** In `roles.yaml`, maintain `status`, `last_update` (ISO date), `latest` (one concise sentence), `next_action` (one concrete action) and, when useful, a few dated `stages`. Include a job URL, work pattern or compensation only when sourced. Do not copy whole chats, recruiter correspondence or interview transcripts.
 - Use `status: shortlisted` until I confirm submission; never infer `applied`. Capture only the main interview outcomes or decision-relevant details in a short `applications/<id>/notes.md`. Create an application folder when a tailored CV, JD or preparation artefact is needed, not for every speculative lead.
 - **Don't overwrite my decisions.** Keep my explicit status and score overrides, resolve conflicting updates from the latest confirmed evidence and flag ambiguity. If the repo cannot be accessed or a write fails, tell me it was **not saved**. Never imply automatic chat-to-GitHub sync.
-- **Single source of truth:** `roles.yaml`, `wins.md`, `skills.md`, `profile.md` and `criteria.md` are authoritative. `dashboard/*.json` files are derived views; refresh affected views after canonical edits, and flag stale ones.
+- **Single source of truth:** `roles.yaml`, `wins.md`, `skills.md`, `profile.md` and `criteria.md` are authoritative. `dashboard/index.html` is a generated view: rebuild it with `python3 tools/build_dashboard.py` in any commit that changes `roles.yaml`, `wins.md`, `skills.md` or `SETUP.md`.
 - **Evidence discipline:** distinguish verified facts, user-reported information, external estimates and agent assessments. Preserve source links and the last-checked date where practical; mark unsupported metrics for verification rather than asserting them.
 - The chat carries nuance; the repo carries the durable **current position, pivotal decisions, and next action**. Avoid administrative busywork.
 

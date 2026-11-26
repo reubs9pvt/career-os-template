@@ -1,18 +1,20 @@
 # Career OS dashboard
 
-The browser dashboard in `index.html` is a presentation layer, **not the source of truth**. Canonical records live in:
+`index.html` is a read-only overview of the records: live processes, top roles found, skills by evidence, wins that still need evidence, and setup items left. It is **not the source of truth**; it is generated from `roles.yaml`, `wins.md`, `skills.md` and `SETUP.md`.
 
-- `roles.yaml` for every pursued role, major stages and latest status;
-- `wins.md` for verified or pending career achievements;
-- `skills.md` for the evidence-based skill map;
-- `profile.md` and `criteria.md` for current direction and screening rules.
+## Building it
 
-The files `applications.json`, `wins.json`, `skills.json` and `setup.json` are **derived snapshots**. Refresh the affected snapshot whenever an assistant successfully commits a canonical update. Otherwise, treat the snapshot as potentially stale and read the canonical file. Avoid hand-editing the dashboard instead of the source data.
+```
+pip install pyyaml        # once
+python3 tools/build_dashboard.py
+```
 
-The current `index.html` is designed for an artifact renderer using `dash.*` methods and platform CSS variables; it is **not yet a self-contained browser application**. Do not promise a live automatically synchronised dashboard without an implemented publishing/update mechanism.
+This writes `dashboard/index.html` with the data inside it, so it opens in any browser with no server or internet connection. The page shows when it was built.
 
-## Planned filters and visual labels
+## Keeping it current
 
-The canonical `roles.yaml` fields support filters by **Role Focus** (broad tags), **Employer Type**, **Company Maturity**, **Seniority**, **Career Stretch** and **Application Status**. Dashboard JSON includes matching presentation snapshots but does not yet implement these interactive filters. Store machine-readable slugs (for example `ai`, `product`, `significant-stretch`) and display **AI**, **Product** and **Significant Stretch** in user-facing text. Use **Unassessed** when a JD or current benchmark is insufficient; do not silently invent readiness levels.
+Rebuild after records change. Assistants rebuild it as part of any commit that changes `roles.yaml`, `wins.md`, `skills.md` or `SETUP.md`, so the copy in the repository matches the records. Never edit `index.html` by hand; change the records and rebuild.
 
-A future standalone interface should derive its views from canonical files and preserve privacy of the repository. Do not expose a private GitHub access token in frontend code or claim this artifact dashboard writes to GitHub.
+## Privacy
+
+The page contains your pipeline and evidence. Keep it in your private repository; do not publish it.

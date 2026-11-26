@@ -6,6 +6,7 @@ A thin Claude plugin over your private `career-os` repository. Every rule, piece
 
 | Skill | Use it for |
 |---|---|
+| `setup` | Starting or continuing setup ("set me up"), and pulling updates from the template |
 | `cv` | Tailoring a CV to a vacancy, writing or rating bullets, reviewing AI-written CV text, building the PDF in the standard format |
 | `career-advisor` | Recruiter approaches, offers, internal role changes and any "should I" decision |
 | `evidence-extraction` | Prompts for your work Claude or Copilot, and turning what comes back into evidence safely |

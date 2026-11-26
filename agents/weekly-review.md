@@ -7,7 +7,7 @@ Reusable across assistants. This is a conversational check-in, not an obligation
 3. Add **meaningful, confirmed wins** to `wins.md` using short entries. Where evidence/metrics are absent, mark TODO rather than guessing; do not insert confidential client documents or unverified performance figures.
 4. Update `skills.md` only when its evidence-based rules justify a change. Keep user wording and existing entries intact.
 5. When the user reports an application milestone in conversation, update the matching role in `roles.yaml`: status, date, one-line latest development and concrete next action. Keep only major dated stages. No need to record every interview question or message.
-6. Refresh affected `dashboard/*.json` snapshots and commit only when actual canonical records changed, with `review: YYYY-MM-DD, N wins, M application updates` or a similarly clear message.
+6. Rebuild the dashboard (`python3 tools/build_dashboard.py`) and commit only when actual canonical records changed, with `review: YYYY-MM-DD, N wins, M application updates` or a similarly clear message.
 7. Summarise briefly what changed, any outstanding evidence, and the single highest-value next step. If unable to write, say explicitly that no repository update was made.
 
 No application submission or outreach. Follow `AGENTS.md` for privacy, factual claims and British English.

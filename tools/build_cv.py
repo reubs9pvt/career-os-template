@@ -14,6 +14,10 @@ Source format (see cv/master-template.md):
     - bullet
 
 There is no tagline under the name: the contact line follows the name directly.
+
+Format checks run on every build. Errors stop the build; warnings are printed and the
+PDF is still written. A CV is not ready while warnings remain, unless the user has
+accepted them. Pages are counted after the build: more than two prints a warning.
 """
 import html, re, subprocess, sys, tempfile, os, shutil
 
@@ -36,6 +40,63 @@ li, .role { break-inside: avoid; }
 .job { break-inside: avoid; }
 .cap b { font-weight: 700; }
 """
+
+STANDARD_SECTIONS = ["profile", "core capabilities", "professional experience", "education"]
+
+def check_format(text):
+    """Check a CV source against the standard format. Returns (errors, warnings).
+    Errors stop the build. Warnings are printed; a CV is not ready while warnings remain
+    unless the user has accepted them."""
+    errors, warnings = [], []
+    lines = [l.rstrip() for l in text.split("\n") if l.strip() and not l.strip().startswith("<!--")]
+    if not lines or not lines[0].startswith("# "):
+        return ["The first line must be the name, as '# Your Name'."], warnings
+    name = lines[0][2:].strip()
+    if name.isupper():
+        errors.append("Name is in capitals ('%s'); type it in title case. Application forms autofill the name from the PDF text." % name)
+    contact = lines[1] if len(lines) > 1 else ""
+    if contact.startswith("#"):
+        warnings.append("No contact line under the name (fine for a name-blind CV).")
+    elif "@" not in contact:
+        warnings.append("The contact line has no email address.")
+    sections = [l[3:].strip().lower().replace("&", "and") for l in lines if l.startswith("## ")]
+    missing = [s for s in STANDARD_SECTIONS if s not in sections]
+    if missing:
+        warnings.append("Missing standard section(s): %s." % ", ".join(s.title() for s in missing))
+    else:
+        order = [sections.index(s) for s in STANDARD_SECTIONS]
+        if order != sorted(order):
+            warnings.append("Sections should run Profile, Core Capabilities, Professional Experience, Education.")
+    seen_employers = set()
+    current, bullets = None, 0
+    def end_role():
+        if current and bullets > 7:
+            warnings.append("%s has %d bullets; seven is the most for any role." % (current, bullets))
+    for i, l in enumerate(lines):
+        if l.startswith("### "):
+            end_role()
+            parts = [p.strip() for p in l[4:].split(" | ")]
+            current, bullets = " | ".join(parts[:2]), 0
+            if len(parts) < 3:
+                errors.append("'%s': the role line must be 'Employer | Official Title | Dates'." % l[4:].strip())
+            employer = parts[0].lower()
+            nxt = lines[i + 1].strip() if i + 1 < len(lines) else ""
+            has_line = nxt.startswith("*") and nxt.endswith("*") and not nxt.startswith("**")
+            if employer not in seen_employers and not has_line:
+                warnings.append("%s: no italic line under the first role saying what the employer is." % parts[0])
+            seen_employers.add(employer)
+        elif l.startswith("## "):
+            end_role()
+            current, bullets = None, 0
+        elif l.startswith("- ") and current:
+            bullets += 1
+    end_role()
+    return errors, warnings
+
+def count_pdf_pages(path):
+    import re
+    data = open(path, "rb").read()
+    return len(re.findall(rb"/Type\s*/Page(?![a-zA-Z])", data))
 
 def inline(t):
     t = html.escape(t, quote=False)
@@ -110,6 +171,9 @@ def main():
     text = "\n".join(l for l in open(src).read().split("\n") if not l.strip().startswith("<!--"))
     if "—" in text:
         raise SystemExit("Em dash found in %s; remove it." % src)
+    errors, warnings = check_format(text)
+    if errors:
+        raise SystemExit("Format errors in %s:\n- " % src + "\n- ".join(errors))
     doc = render(text, page)
     tmp = tempfile.mkdtemp()
     h = os.path.join(tmp, "cv.html"); open(h, "w").write(doc)
@@ -118,7 +182,12 @@ def main():
         out_html = os.path.splitext(pdf)[0] + ".html"; shutil.copy(h, out_html)
         raise SystemExit("Chrome not found. Wrote %s; open it and print to PDF." % out_html)
     subprocess.run([chrome, "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", "--print-to-pdf=" + os.path.abspath(pdf), h], check=True, capture_output=True)
-    print("wrote", pdf)
+    pages = count_pdf_pages(pdf)
+    if pages > 2:
+        warnings.append("The PDF is %d pages; the standard is one and a half to two." % pages)
+    print("wrote %s (%d page%s)" % (pdf, pages, "" if pages == 1 else "s"))
+    for w in warnings:
+        print("warning:", w)
 
 if __name__ == "__main__":
     main()

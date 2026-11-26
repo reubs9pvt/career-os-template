@@ -2,14 +2,14 @@
 
 Work through **Must do** first: that is everything needed for a good tailored CV and useful career advice. **Optional** items add features and can wait until you want them.
 
-Claude ticks items off here as they are done (`- [x]`), so you can see where you are. To start or continue, say to Claude: **"Read AGENTS.md and SETUP.md, then help me with the next setup item."**
+Claude ticks items off here as they are done (`- [x]`), so you can see where you are. To start or continue, say **"set me up"** to Claude (with the plugin installed), or: **"Read AGENTS.md and SETUP.md, then help me with the next setup item."**
 
 Time estimates assume Claude is interviewing you; you only answer questions.
 
 ## Must do
 
 ### 1. Get your own copy (5 minutes, done by you)
-- [ ] Create your own **private** repository from this template, named `career-os` ("Use this template" on GitHub).
+- [ ] Create your own **private** repository from this template, named `career-os` ("Use this template" on GitHub). It must be private: assistants will refuse to save personal records to a public one.
 - [ ] Connect it to Claude (add the repository to your Claude session or project, with write access).
 - [ ] Install the plugin from the `plugin/` folder (see `plugin/README.md`). Optional for Claude Code users, who can work in the repository directly.
 
@@ -59,7 +59,7 @@ This is the step that makes CVs good. Claude will ask: *Which parts were your id
 - [ ] **Work-assistant prompts** (`agents/extract.md`): for pulling facts from your work email or documents through your work Claude or Copilot.
 - [ ] **First capability benchmark** → `benchmarks/`: once wins and skills are filled in.
 - [ ] **Interview stories** → `stories/`: longer write-ups of your best wins, when you have interviews coming.
-- [ ] **Dashboard** → `dashboard/`: a read-only overview. Ask Claude to refresh its data after updates.
+- [ ] **Dashboard** → `dashboard/index.html`: a read-only overview page you open in any browser. Ask Claude to "rebuild the dashboard", or run `python3 tools/build_dashboard.py` yourself.
 
 ## Using a different AI assistant
 

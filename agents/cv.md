@@ -89,6 +89,7 @@ Every CV uses one format, set by `cv/master-template.md` and `tools/build_cv.py`
 - **Sections, in order:** Profile, Core Capabilities, Professional Experience, any independent project section, Education.
 - **Each role:** employer, official title and dates on one line; one italic line saying what the employer is; then bullets.
 - **Build:** write `cv.md` in the application folder and run `python3 tools/build_cv.py cv.md "<file name per profile.md>.pdf"`. Add `--page letter` for a US employer (A4 is the default). The script keeps short roles together across a page break and refuses a tagline or an em dash. Do not hand-style a CV or use another generator.
+- **Format checks:** the builder checks the format on every build. Errors stop it; warnings are printed. A CV is not ready while warnings remain, unless the user has accepted them, and the review report lists any accepted ones.
 - **Delivering a CV:** always hand over the PDF under its naming-convention file name, never as `cv.pdf`.
 - If the user prefers a different layout, record it here as a rule and adapt the template once, rather than styling each CV by hand.
 
