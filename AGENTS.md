@@ -6,11 +6,12 @@ Instructions for any AI agent working in this repository (Claude, ChatGPT, Codex
 My private career system. Plain files are the source of truth; agents read and write them, and nothing important lives anywhere else.
 
 ## First run: the records are still placeholders
-If `profile.md` still contains `{{placeholders}}`, the system has not been set up. Before any other task:
-1. Say so in one line, and offer to fill the records in by interview.
-2. Interview me one question at a time, in the order given in `README.md` (Getting started). Read what is already filled in before asking. Up to five questions per file, then write what you have and mark the rest `TODO`.
+If `profile.md` still contains `{{placeholders}}`, or `SETUP.md` has unticked **Must do** items, the system has not been set up. Before any other task:
+1. Say so in one line, name the next unticked item in `SETUP.md`, and offer to do it by interview.
+2. Interview me one question at a time, following `SETUP.md` in order. Read what is already filled in before asking. Up to five questions per item, then write what you have and mark the rest `TODO`.
 3. Write only what I say. Never invent background, achievements or numbers to fill a placeholder.
-4. Replace example lines (`Example:`) and `{{placeholders}}` as you go, and commit each file when it is done (`setup: profile.md`).
+4. Replace example lines (`Example:`) and `{{placeholders}}` as you go. When an item is done, tick it in `SETUP.md` and commit (`setup: profile.md`).
+5. Never push optional items on me. Mention one only when a task I ask for needs it (for example, the job scan needs `criteria.md`).
 If I ask for something else first (for example a CV), do it from what I give you in the conversation, and say which records would have made it better.
 
 ## Rules

@@ -20,6 +20,8 @@ This is a blank template. Nothing in it is about a real person: every personal f
 
 ## Getting started
 
+The full checklist, split into **must do** and **optional**, is in [`SETUP.md`](SETUP.md). In short:
+
 1. **Make your own private copy.** On GitHub, click "Use this template", or create a new **private** repository called `career-os` and push these files to it. Keep it private: it will hold your compensation, employer detail and contact information.
 2. **Install the Claude plugin** from the `plugin/` folder (see `plugin/README.md`). The skills find your repository by name, so call it `career-os`.
 3. **Fill in your records.** Open a conversation with Claude, attach the repository and say: "Read AGENTS.md, then interview me to fill in my career-os records." Work through the files in this order:
@@ -39,6 +41,7 @@ Anything in `{{double braces}}` is a placeholder. Lines starting `Example:` show
 | File | Owner | Purpose |
 |---|---|---|
 | `AGENTS.md` | you | Standing rules for every assistant. Read first |
+| `SETUP.md` | you + assistant | Setup checklist: must do and optional |
 | `profile.md` | you | Background, target roles, constraints, decision inputs, contact line |
 | `criteria.md` | you | Hard filters and the scoring rubric for roles |
 | `experience.md` | you + assistant | Role history and the story map |
