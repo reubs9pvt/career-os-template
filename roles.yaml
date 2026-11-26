@@ -1,0 +1,30 @@
+# Pipeline. The scan appends; I edit status and calibration fields.
+# status: found | shortlisted | applied | interviewing | final | offer | rejected | passed
+# Scoring fields are defined in criteria.md. Delete the example below once a real role is added.
+
+roles:
+  - id: 2026-01-example-co-product-analyst
+    company: Example Co
+    title: Product Analyst
+    track: product-management
+    tags: [product]
+    employer_type: technology-vendor
+    company_maturity: scaleup
+    seniority: mid
+    technical_demand: moderate
+    stretch: unassessed
+    source: employer careers page
+    url: https://example.com/careers/product-analyst
+    verified: live (employer ATS, 2026-01-10)
+    location: "{{City}}, hybrid, 2 office days"
+    salary: not disclosed
+    appeal: 6.4
+    odds: in reach
+    odds_reason: "Listing asks for 'two or more years in an analytical role'."
+    score: 6.4
+    status: found
+    last_update: 2026-01-10
+    latest: "Example entry showing the shape of a record."
+    next_action: "Delete this example."
+    # my_score: 5
+    # why: "Example of a calibration override."

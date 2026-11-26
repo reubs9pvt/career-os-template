@@ -1,0 +1,13 @@
+# Company watchlist. The scan checks every board here first, then runs open web search.
+# I add and remove companies; the scan may fill in `board` and `board_checked` but never removes entries.
+#
+# board: the company's own job board. "unverified" means the scan should find it (web search
+# "<company> careers" or "site:jobs.ashbyhq.com <company>"), confirm it, and write it back here.
+
+companies:
+  - name: Example Co
+    sector: "{{sector}}"
+    hq: "{{city}}"
+    board: unverified
+    board_checked: null
+    notes: "Example entry. Replace with companies you want checked first."

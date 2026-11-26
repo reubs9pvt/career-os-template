@@ -1,0 +1,7 @@
+{
+  "name": "career-os",
+  "version": "0.1.0",
+  "description": "A personal career system: CV tailoring and review, career advice on opportunities, evidence extraction from work, a Friday brief and a weekly review. Rules and records live in your own private career-os GitHub repository.",
+  "author": { "name": "career-os" },
+  "keywords": ["career", "cv", "resume", "job search", "career advice"]
+}

@@ -1,0 +1,209 @@
+<meta name="dash-one-writer">
+<style>
+  .co { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); max-width: 1120px; margin-inline: auto; }
+  .co-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .co-head p { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); }
+  .co-head p b { color: var(--color-fg); font-weight: 600; }
+  .co-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); border: 1px solid var(--color-fg); border-radius: var(--cds-radius); }
+  .co-tile { padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); border-left: 1px solid var(--color-border-line); }
+  .co-tile:first-child { border-left: 0; }
+  .co-tile .co-n { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; min-height: 1.1em; }
+  .co-tile .co-l { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .co-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+  .co-card h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+  .co-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+  .co-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: var(--cds-gap-md); }
+  .co-scroll { overflow-x: auto; }
+  .co table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+  .co th { text-align: left; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 0 var(--cds-pad-sm) var(--cds-pad-xs) 0; border-bottom: 1px solid var(--color-fg); white-space: nowrap; }
+  .co td { padding: var(--cds-pad-sm) var(--cds-pad-sm) var(--cds-pad-sm) 0; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .co td.co-key { font-weight: 600; }
+  .co td.co-muted { color: var(--color-fg-muted); }
+  .co-pill { display: inline-block; font-size: var(--cds-font-size-caption); padding: 1px var(--cds-pad-sm); border-radius: 999px; border: 1px solid var(--color-fg); white-space: nowrap; }
+  .co-pill.is-solid { background: var(--color-fg); color: var(--color-bg); }
+  .co-pill.is-dashed { border-style: dashed; color: var(--color-fg-muted); }
+  .co-counts { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .co-counts b { color: var(--color-fg); font-variant-numeric: tabular-nums; }
+  .co-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .co-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--cds-gap-sm); padding: var(--cds-pad-sm) 0; border-top: 1px solid var(--color-border-line); }
+  .co-list li:first-child { border-top: 0; }
+  .co-list .co-file { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .co [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+  .co [data-dash-source-state=empty] { color: transparent; }
+</style>
+
+<div class="co">
+  <header class="co-head" id="overview">
+    <h1>Career OS</h1>
+    <p>Wins without a number attached: <b data-draw="n-wins_without_number" data-source="summary" data-field="wins_without_number">—</b> of <b data-draw="n-wins" data-source="summary" data-field="wins">—</b>.</p>
+  </header>
+
+  <section class="co-tiles" aria-label="Summary">
+    <div class="co-tile"><span class="co-n" data-draw="n-external" data-source="summary" data-field="external">—</span><span class="co-l">External processes open</span></div>
+    <div class="co-tile"><span class="co-n" data-draw="n-final" data-source="summary" data-field="final">—</span><span class="co-l">At final stage</span></div>
+    <div class="co-tile"><span class="co-n" data-draw="n-wins" data-source="summary" data-field="wins">—</span><span class="co-l">Wins logged</span></div>
+    <div class="co-tile"><span class="co-n" data-draw="n-setup_open" data-source="summary" data-field="setup_open">—</span><span class="co-l">Setup items open</span></div>
+  </section>
+
+  <section class="co-card" id="pipeline">
+    <h2>Pipeline</h2>
+    <p class="co-note">Live processes, ordered by how close each is to a decision.</p>
+    <div class="co-scroll">
+      <table data-source="applications" data-row-key="company">
+        <thead><tr>
+          <th data-field="company">Company</th>
+          <th data-field="role">Role</th>
+          <th data-field="status">Status</th>
+          <th data-field="latest">Latest</th>
+          <th data-field="next_action">Next action</th>
+          <th data-field="last_update">Updated</th>
+        </tr></thead>
+        <tbody data-draw="apps"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="co-grid">
+    <section class="co-card" id="skills">
+      <h2>Skills by evidence</h2>
+      <p class="co-note">Strong means two or more wins, at least one seen beyond the team. Gaps are measured against the target roles in profile.md.</p>
+      <div class="co-counts">
+        <span>Strong <b data-draw="skn" data-source="skill_counts" data-field="n" data-where="strength=Strong">—</b></span>
+        <span>Building <b data-draw="skn" data-source="skill_counts" data-field="n" data-where="strength=Building">—</b></span>
+        <span>Gap <b data-draw="skn" data-source="skill_counts" data-field="n" data-where="strength=Gap">—</b></span>
+      </div>
+      <div class="co-scroll">
+        <table data-source="skills" data-row-key="skill">
+          <thead><tr>
+            <th data-field="skill">Skill</th>
+            <th data-field="strength">Strength</th>
+            <th data-field="next">Next proof point</th>
+          </tr></thead>
+          <tbody data-draw="skills"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="co-card" id="wins">
+      <h2>Wins log</h2>
+      <p class="co-note">A win without a number or an evidence link is weaker in a CV and in a promotion case. These are the cheapest gains.</p>
+      <div class="co-scroll">
+        <table data-source="wins" data-row-key="win">
+          <thead><tr>
+            <th data-field="win">Win</th>
+            <th data-field="outcome">Outcome so far</th>
+            <th data-source="win_flags" data-field="needs">Still needs</th>
+          </tr></thead>
+          <tbody data-draw="wins"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section class="co-card" id="setup">
+    <h2>Still to fill in</h2>
+    <p class="co-note">The job scan can't filter properly until these are set.</p>
+    <ul class="co-list" data-draw="setup" data-source="setup"></ul>
+  </section>
+</div>
+
+<script>
+  dash.calc('summary', {
+    title: 'Pipeline and wins counts',
+    description: 'Open external processes, those at final stage, wins logged, wins without a number, and open setup items.',
+    inputs: ['applications', 'wins', 'setup'],
+    fn: (applications, wins, setup) => [{
+      external: applications.filter((a) => !a.company.includes('(internal)')).length,
+      final: applications.filter((a) => a.status === 'Final stage').length,
+      wins: wins.length,
+      wins_without_number: wins.filter((w) => !w.has_number).length,
+      setup_open: setup.length
+    }]
+  });
+
+  dash.calc('skill_counts', {
+    title: 'Skills per strength',
+    description: 'How many skills are rated Strong, Building or Gap.',
+    inputs: ['skills'],
+    fn: (skills) => ['Strong', 'Building', 'Gap'].map((strength) => ({ strength, n: skills.filter((s) => s.strength === strength).length }))
+  });
+
+  dash.calc('win_flags', {
+    title: 'What each win still needs',
+    description: 'Lists a measurable number and an evidence link where a win lacks them.',
+    inputs: ['wins'],
+    fn: (wins) => wins.map((w) => ({ win: w.win, needs: [w.has_number ? null : 'Number', w.has_evidence ? null : 'Evidence'].filter(Boolean).join(', ') || 'Complete' }))
+  });
+
+  const ok = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
+  const cell = (tr, text, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text ?? ''; tr.append(td); return td; };
+  const pill = (td, text, cls) => { td.textContent = ''; const s = document.createElement('span'); s.className = 'co-pill' + (cls ? ' ' + cls : ''); s.textContent = text; td.append(s); };
+
+  ['external', 'final', 'wins', 'wins_without_number', 'setup_open'].forEach((f) => {
+    dash.draw('n-' + f, (el) => { const r = ok('summary'); el.textContent = r && r[0] ? String(r[0][f]) : '—'; });
+  });
+
+  dash.draw('skn', (el) => {
+    const r = ok('skill_counts');
+    const want = (el.getAttribute('data-where') || '').split('=')[1];
+    const row = r && r.find((x) => x.strength === want);
+    el.textContent = row ? String(row.n) : '—';
+  });
+
+  dash.draw('apps', (tb) => {
+    tb.replaceChildren();
+    const rows = ok('applications');
+    if (!rows) return;
+    [...rows].sort((a, b) => a.order - b.order).forEach((r) => {
+      const tr = document.createElement('tr');
+      cell(tr, r.company, 'co-key');
+      cell(tr, r.role);
+      pill(cell(tr, ''), r.status, r.status === 'Final stage' ? 'is-solid' : (r.status === 'Not yet applied' ? 'is-dashed' : ''));
+      cell(tr, r.latest, 'co-muted');
+      cell(tr, r.next_action);
+      cell(tr, r.last_update, 'co-muted');
+      tb.append(tr);
+    });
+  });
+
+  dash.draw('skills', (tb) => {
+    tb.replaceChildren();
+    const rows = ok('skills');
+    if (!rows) return;
+    rows.forEach((r) => {
+      const tr = document.createElement('tr');
+      cell(tr, r.skill, 'co-key');
+      pill(cell(tr, ''), r.strength, r.strength === 'Strong' ? 'is-solid' : (r.strength === 'Gap' ? 'is-dashed' : ''));
+      cell(tr, r.next, 'co-muted');
+      tb.append(tr);
+    });
+  });
+
+  dash.draw('wins', (tb) => {
+    tb.replaceChildren();
+    const rows = ok('wins');
+    const flags = ok('win_flags');
+    if (!rows) return;
+    rows.forEach((r) => {
+      const f = flags && flags.find((x) => x.win === r.win);
+      const tr = document.createElement('tr');
+      cell(tr, r.win, 'co-key');
+      cell(tr, r.outcome, 'co-muted');
+      const td = cell(tr, '');
+      if (f) pill(td, f.needs, f.needs === 'Complete' ? 'is-solid' : 'is-dashed');
+      tb.append(tr);
+    });
+  });
+
+  dash.draw('setup', (ul) => {
+    ul.replaceChildren();
+    const rows = ok('setup');
+    if (!rows) return;
+    rows.forEach((r) => {
+      const li = document.createElement('li');
+      const a = document.createElement('span'); a.textContent = r.item;
+      const b = document.createElement('span'); b.className = 'co-file'; b.textContent = r.file;
+      li.append(a, b); ul.append(li);
+    });
+  });
+</script>
